@@ -1,5 +1,5 @@
 {
-  "name": "cell-emergency-server",
+  "name": "cell",
   "main": "src/index.js",
   "compatibility_date": "2025-12-01",
   "workers_dev": true,

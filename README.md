@@ -4,7 +4,7 @@ Five players join the same room from separate browser windows or devices. Each p
 
 ## Cloudflare deployment
 
-Connect this GitHub repository to a Cloudflare Worker using Workers Builds. Use the repository root and `main` for production. The deploy command is `npx wrangler deploy`, the Worker name in `wrangler.jsonc` is `cell-emergency-server`, and Wrangler runs the front-end build automatically. The configuration provisions one SQLite-backed `GameRoom` Durable Object per room code.
+Connect this GitHub repository to a Cloudflare Worker using Workers Builds. Use the repository root and `main` for production. The deploy command is `npx wrangler deploy`, the Worker name in `wrangler.jsonc` is `cell`, and Wrangler runs the front-end build automatically. The configuration provisions one SQLite-backed `GameRoom` Durable Object per room code.
 
 - The Worker URL opens the game.
 - `/api/health` reports whether the multiplayer Worker is running.
