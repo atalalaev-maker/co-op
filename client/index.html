@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10141a">
+<title>Cell Emergency</title>
+<style>
+/* STYLES */
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="rail"><div class="brand"><span class="brand-icon" id="brand-icon"></span> CELL OPERATIONS</div><div class="rail-tools"><span class="mode" id="mode"></span><button class="utility" id="help">? <span>How to play</span></button><button class="utility" id="leave" hidden>Leave room</button></div></header>
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><div class="eyebrow"><i></i> COOPERATIVE BIOLOGY GAME</div><h1 id="title">CELL <em>EMERGENCY</em></h1><p>Five stations. One cell. Keep it alive.</p></div>
+<div class="specimen"><canvas id="cell" width="920" height="340" role="img" aria-label="Cell schematic showing the nucleus, mitochondria, Golgi apparatus and membrane"></canvas></div>
+</section>
+<section id="lobby" class="lobby" aria-labelledby="lobby-title">
+<h2 id="lobby-title">Multiplayer lobby</h2>
+<div id="join-panel"><p>Each of the five players opens the game on their own device.</p><div class="mission-options"><button class="primary" id="create-room">Create room</button><form id="join-room" class="mission-options"><label class="visually-hidden" for="room-input">Room code</label><input id="room-input" maxlength="10" placeholder="ROOM CODE" autocomplete="off" required><button class="switch">Join room</button></form></div></div>
+<div id="room-panel" hidden><p>Room code <strong id="room-code"></strong> <button class="utility" id="copy-room">Copy code</button></p><p id="room-identity"></p><div class="mission-options"><button class="switch" id="ready" aria-pressed="false">Ready</button><button class="primary" id="start-training">Start training</button><button class="switch" id="start-emergency">Start emergency</button></div><p id="lobby-instructions"></p></div>
+<p id="network-status" role="status" hidden></p>
+</section>
+<div id="game" hidden>
+<section class="telemetry" aria-label="Mission status">
+<div class="metric"><div class="metric-label"><span class="heart" aria-hidden="true">♥</span> CELL HEALTH</div><div class="metric-data"><div id="health" class="health" role="meter" aria-label="Cell health" aria-valuemin="0" aria-valuemax="5"></div><span id="health-value"></span></div></div>
+<div class="metric"><div class="metric-label">TASKS COMPLETE</div><div class="metric-data"><strong id="score"></strong><div id="progress" class="progress" role="progressbar" aria-label="Tasks complete" aria-valuemin="0" aria-valuemax="25"><i></i></div></div></div>
+<div class="metric"><div class="metric-label" id="time-label">MISSION STATUS</div><div class="metric-data"><strong id="mission-status"></strong></div></div>
+</section>
+<div id="stations" aria-label="Player connection status"></div>
+<div class="dashboard">
+<section class="console" aria-labelledby="station-name"><header class="panel-head"><div><div class="eyebrow" id="player-id"></div><h2 id="station-name"></h2></div><div class="station-count" id="station-count"></div></header><div id="controls"></div></section>
+<aside class="alerts" aria-label="Station alerts"><section class="alert" id="alert" aria-live="polite"></section><section class="feedback" id="feedback" role="status" aria-atomic="true"></section></aside>
+</div>
+</div>
+<footer><span><i></i> CELL EMERGENCY</span><span id="game-room"></span></footer>
+</main>
+<dialog id="guide"><div class="modal-head"><h2>How to play</h2><form method="dialog"><button aria-label="Close help" class="utility">✕</button></form></div><p>Join the same room from five devices. Each player gets one station. Use voice chat or call out in person.</p><ol><li>Check <b>Incoming alerts</b> at your station for a task assigned to another player.</li><li>Call out the player number, <b>EVENT</b>, and <b>DO</b>. Call out any updates while the task is in progress.</li><li>The named player uses the controls at their station. For sliders, set the value and select <b>APPLY</b>.</li><li>Resolve all 25 alerts to stabilize the cell.</li></ol><p><b>Training</b> has no timer. In <b>Emergency</b>, the cell loses one health segment every 45 seconds. Finish while at least one segment remains.</p><form method="dialog"><button class="primary">Back to console</button></form></dialog>
+<script>
+/* GAME */
+</script>
+</body>
+</html>
