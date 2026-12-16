@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10141a">
+<title>Cell Emergency</title>
+<style>
+:root{color-scheme:dark;--bg:#101317;--panel:#171c23;--ink:#f4f6fb;--dim:#a1aebd;--line:#323d4a;--cyan:#54f4f2;--red:#ff747a;--accent:#c6a9ff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 63% 0,#202a35 0,transparent 57%),var(--bg)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}button:disabled,select:disabled,input:disabled{cursor:default}button{color:inherit}button:not(:disabled):hover,select:not(:disabled):hover{border-color:var(--cyan)}[hidden]{display:none!important}.shell{max-width:1320px;margin:auto;padding:0 40px}.rail,.rail-tools,.brand,.metric-data,.hero,.panel-head,footer{display:flex;align-items:center}.rail{height:67px;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.brand,.eyebrow,.metric-label,.mode,footer{font:700 .73rem var(--mono);letter-spacing:.13em}.brand{gap:9px;white-space:nowrap}.brand-icon{color:var(--cyan);display:grid;place-items:center;width:26px;height:26px;border:1px solid #387779;background:#173032}.rail-tools{gap:8px}.mode{color:var(--cyan);padding-right:10px}.utility,.switch,.primary,.option{border:1px solid #4a5967;border-radius:4px;background:#1a222b;padding:7px 12px;font-weight:750}.utility{font-size:.77rem;white-space:nowrap}.utility span:first-child{margin-right:2px}.hero{position:relative;min-height:204px;justify-content:space-between;overflow:hidden;border-bottom:1px solid var(--line)}.hero-copy{position:relative;z-index:1;padding:25px 0}.eyebrow{color:var(--dim)}.eyebrow i,footer i{display:inline-block;background:var(--cyan);width:6px;height:6px;margin-right:6px;vertical-align:1px}.hero h1{font-size:clamp(2.4rem,5.5vw,5.3rem);line-height:.98;letter-spacing:-.071em;margin:12px 0 10px;font-weight:900;white-space:nowrap}.hero h1 em{color:var(--cyan);font-style:normal}.hero p{margin:0;color:#c1cbd8;font-size:1.04rem}.specimen{width:42%;max-width:510px;margin-left:-40px;flex-shrink:0}.specimen canvas{display:block;width:100%;height:auto}.telemetry{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-top:0;background:#131a21}.metric{padding:10px 19px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric-label{color:var(--dim);margin-bottom:5px}.metric-data{gap:12px;font:700 .82rem var(--mono);min-height:17px}.metric-data strong{white-space:nowrap}.heart{color:var(--red);font-size:1rem;line-height:0}.health{display:flex;gap:4px;max-width:155px;width:62%}.health i{height:10px;flex:1;background:#29333d;border-radius:1px}.health i.filled{background:var(--cyan);box-shadow:0 0 9px #54f4f231}.progress{height:4px;background:#303b48;width:100%;max-width:123px}.progress i{height:100%;display:block;background:var(--cyan);transition:width .25s}.danger{color:var(--red)!important}
+#stations{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:17px 0 12px}.tab{min-width:0;display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;text-align:left;background:#181e26;border:1px solid var(--line);border-bottom:2px solid var(--line);border-radius:4px;padding:8px 10px;color:#c2cbd8}.tab .glyph{color:var(--tab-color)}.tab small{display:block;font:700 .64rem var(--mono);letter-spacing:.08em;color:var(--dim);margin-bottom:3px}.tab strong{font-size:.83rem;line-height:1.1;display:block}.tab[aria-current=true]{border-color:var(--tab-color);background:color-mix(in srgb,var(--tab-color) 11%,#181e26);color:var(--ink)}.tab[aria-current=true] small{color:var(--tab-color)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:start}.console,.alert,.feedback{background:var(--panel);border:1px solid var(--line);border-radius:5px}.console{overflow:hidden}.panel-head{justify-content:space-between;gap:8px;padding:12px 17px;border-bottom:1px solid var(--line);background:#1b222c}.panel-head .eyebrow{color:var(--accent);margin-bottom:3px}.panel-head h2{margin:0;font-size:clamp(1.13rem,2.1vw,1.65rem);letter-spacing:-.045em;line-height:1.15}.station-count{color:#d8e1eb;font:700 .72rem var(--mono);white-space:nowrap}.row{--row-bg:#171c23;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,42%);gap:10px;align-items:center;min-height:71px;padding:8px 15px;border-left:3px solid transparent;background:var(--row-bg)}.row+.row{border-top:1px solid var(--line)}.row.active{--row-bg:#222631;border-left-color:var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,var(--row-bg)),var(--row-bg) 57%)}.row.done .task-icon{color:var(--cyan)}.row.pending .task-icon{opacity:.7}.task-label{display:flex;align-items:center;gap:10px;min-width:0}.task-label h3{margin:0;font-size:clamp(.94rem,1.55vw,1.23rem);letter-spacing:-.026em;line-height:1.2}.task-icon{width:34px;height:34px;border:1px solid #3c4656;background:#171d25;color:#cad3e2;border-radius:4px;display:grid;place-items:center;flex:none}.active .task-icon{color:var(--accent);border-color:var(--accent)}.task-meta{font:650 .65rem var(--mono);color:var(--dim);margin:4px 0 0}.active .task-meta{color:var(--accent)}.control{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.pending .control,.done .control{opacity:.70}.primary,.option,.switch,select{min-height:35px;font:800 .73rem var(--mono);letter-spacing:.015em}.primary{color:#101920;background:var(--cyan);border-color:var(--cyan)}.primary:not(:disabled):hover{background:#a4ffff}.primary.red{background:var(--red);border-color:var(--red)}.primary.red:not(:disabled):hover{background:#ffa5a8}.switch[aria-pressed=true],.option[aria-pressed=true]{color:#102226;background:var(--cyan);border-color:var(--cyan)}.switch,.option{padding:6px 9px}.stepper{display:flex;align-items:center;gap:5px}.target{font:700 .8rem var(--mono);min-width:42px;text-align:center}.range-box{flex:1;min-width:75px;max-width:195px}.range-box input{width:100%;display:block;height:18px;margin:0;accent-color:var(--cyan);cursor:pointer}.marks{display:flex;justify-content:space-between;padding:0 3px;color:#c2cbd7;font:700 .68rem var(--mono)}.marks span{width:12px;text-align:center}.marks .selected{color:var(--cyan)}select{color:var(--ink);border:1px solid #4a5967;background:#1a222b;border-radius:4px;max-width:100%;min-width:112px;padding:5px 8px}button .glyph{vertical-align:middle}.water-control{flex-basis:100%}.control:has(.water-control){row-gap:2px}
+.alert{padding:16px 17px;min-height:272px;border-top:2px solid var(--accent);background:linear-gradient(155deg,#232533,#1a1e27 68%)}.alert-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .7rem var(--mono);letter-spacing:.1em;color:var(--accent)}.alert-kicker i{width:7px;height:7px;background:var(--accent);display:inline-block;margin-right:6px}.alert h2{margin:9px 0 14px;font-size:clamp(1.2rem,2.2vw,1.6rem);letter-spacing:-.045em;line-height:1.1}.alert-line{display:grid;grid-template-columns:55px 1fr;gap:6px;border-top:1px solid #414957;padding:10px 0}.alert-line:last-child{padding-bottom:0}.tag{align-self:start;justify-self:start;padding:4px 6px;border-radius:2px;background:#363d4a;color:#e3e9f1;font:800 .68rem var(--mono)}.tag.do{background:var(--cyan);color:#132126}.alert-line p{margin:1px 0 0;color:#f2f4fa;line-height:1.37}.process{margin-top:11px;background:#11171e;border:1px solid var(--line);padding:7px 9px;font:700 .74rem var(--mono);color:var(--cyan)}.feedback{margin-top:10px;min-height:78px;padding:11px 15px}.feedback .eyebrow{display:block;margin-bottom:4px}.feedback p{margin:0;color:#d4deeb}.feedback .correct{color:var(--cyan)}.feedback .wrong{color:#ffac9e}.alert-end{margin:0;color:#c6d1de}footer{justify-content:space-between;color:var(--dim);padding:17px 0 20px;gap:10px;flex-wrap:wrap}kbd{border:1px solid #4a5967;border-radius:2px;padding:2px 4px;color:#e2e8f1}.glyph{display:inline-block;width:25px;height:25px}.utility .glyph{width:15px;height:15px}dialog{border:1px solid #627686;border-top:3px solid var(--cyan);color:var(--ink);background:#1b232d;border-radius:6px;max-width:min(500px,calc(100% - 24px));padding:20px 24px;box-shadow:0 12px 70px #000b}dialog::backdrop{background:#070b10c7}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.modal-head h2{margin:0}.mission-options{display:flex;gap:8px;flex-wrap:wrap}dialog li+li{margin-top:6px}
+@media(max-width:900px){.shell{padding:0 22px}.tab{grid-template-columns:24px 1fr;padding:8px 6px;gap:4px}.tab .glyph{width:21px;height:21px}.hero{min-height:175px}.row{padding-inline:10px}.task-label{gap:7px}}
+@media(max-width:700px){.dashboard{grid-template-columns:1fr}.alerts{grid-row:1;display:grid;grid-template-columns:1fr;gap:7px}.alert{min-height:0;padding:12px 13px}.alert h2{margin:6px 0 8px}.alert-line{padding:6px 0}.feedback{margin:0;min-height:0}.hero{min-height:148px}.hero h1{font-size:clamp(2.2rem,8vw,3.8rem)}.specimen{opacity:.63;width:46%;margin-left:-42%}.tab{display:flex;flex-direction:column;text-align:center;gap:3px}.tab small{font-size:.58rem}.tab strong{font-size:.72rem}.metric{padding:7px 9px}.metric-data{gap:5px}.metric-label{letter-spacing:.05em;font-size:.62rem}.health{gap:2px}.mode{display:none}}
+@media(max-width:430px){.shell{padding:0 10px}.rail{height:53px}.brand{font-size:.62rem;gap:5px}.utility{font-size:.67rem;padding:6px}.rail-tools{gap:4px}.hero-copy{padding:14px 0}.hero{min-height:121px}#stations{gap:3px;margin:11px 0 8px}.tab{padding:5px 2px}.tab strong{font-size:.64rem}.row{grid-template-columns:minmax(0,1fr) minmax(135px,45%);gap:4px;padding-inline:5px}.task-icon{width:27px;height:27px}.task-icon .glyph{width:20px;height:20px}.task-label{gap:5px}.control{gap:3px}.control button{min-height:34px;padding-inline:6px}.alert-line{grid-template-columns:46px 1fr}.eyebrow{letter-spacing:.065em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.dispatch{padding-top:12px}.dispatch+.dispatch{border-top:1px solid var(--line);margin-top:14px}.dispatch .alert-kicker{line-height:1.45}.dispatch-link{margin-top:11px}.dispatch-empty{margin-top:14px}.dispatch-response{margin:9px 0 0;color:#ffac9e;font-size:.86rem}.relay-feedback{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+.lobby{margin-top:15px;padding:17px;border:1px solid var(--line);border-top:2px solid var(--cyan);border-radius:5px;background:var(--panel)}.lobby h2,.lobby p{margin:0 0 10px}.lobby p:last-child{margin-bottom:0}.lobby input{width:128px;border:1px solid #4a5967;border-radius:4px;padding:6px 8px;background:#1a222b;font:800 .76rem var(--mono);text-transform:uppercase}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lobby .mission-options{margin-bottom:8px}.lobby form.mission-options{margin:0}.lobby #room-code{font-family:var(--mono);color:var(--cyan)}#network-status{color:var(--red)}#game-room [data-lobby]{margin-left:7px}.tab[aria-current=true]{border-color:var(--tab-color);background:color-mix(in srgb,var(--tab-color) 11%,#181e26);color:var(--ink)}#lobby-stations{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.seat-tag{font:700 .72rem var(--mono);border:1px solid var(--line);border-radius:3px;padding:5px 7px}.seat-tag[data-ready=true]{color:var(--cyan)}.switch:disabled,.primary:disabled{opacity:.55}
+#room-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px}.room-choice{text-align:left;padding:10px 12px}.room-choice strong,.room-choice span{display:block}.room-choice strong{font:800 .9rem system-ui,sans-serif}.room-choice span{margin-top:4px;color:var(--dim)}#room-number{margin:0 0 6px}#mode-picker{margin:0 0 10px}#mode-picker label{margin-right:4px}@media(max-width:600px){#room-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="rail"><div class="brand"><span class="brand-icon" id="brand-icon"></span> CELL OPERATIONS</div><div class="rail-tools"><span class="mode" id="mode"></span><button class="utility" id="help">? <span>How to play</span></button><button class="utility" id="leave" hidden>Leave room</button></div></header>
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><div class="eyebrow"><i></i> COOPERATIVE BIOLOGY GAME</div><h1 id="title">CELL <em>EMERGENCY</em></h1><p>Five stations. One cell. Keep it alive.</p></div>
+<div class="specimen"><canvas id="cell" width="920" height="340" role="img" aria-label="Cell schematic showing the nucleus, mitochondria, Golgi apparatus and membrane"></canvas></div>
+</section>
+<section id="lobby" class="lobby" aria-labelledby="lobby-title">
+<h2 id="lobby-title">Multiplayer lobby</h2>
+<div id="join-panel"><p>Choose the same room as your group. Each room starts when five players join.</p><div id="room-list" aria-label="Choose a room"></div></div>
+<div id="room-panel" hidden><h3 id="room-number"></h3><p id="room-identity" role="status"></p><div id="mode-picker"><label for="room-mode">Mission mode</label> <select id="room-mode"><option value="training">Training</option><option value="emergency">Emergency</option></select></div><p id="lobby-instructions"></p></div>
+<p id="network-status" role="status" hidden></p>
+</section>
+<div id="game" hidden>
+<section class="telemetry" aria-label="Mission status">
+<div class="metric"><div class="metric-label"><span class="heart" aria-hidden="true">♥</span> CELL HEALTH</div><div class="metric-data"><div id="health" class="health" role="meter" aria-label="Cell health" aria-valuemin="0" aria-valuemax="5"></div><span id="health-value"></span></div></div>
+<div class="metric"><div class="metric-label">TASKS COMPLETE</div><div class="metric-data"><strong id="score"></strong><div id="progress" class="progress" role="progressbar" aria-label="Tasks complete" aria-valuemin="0" aria-valuemax="25"><i></i></div></div></div>
+<div class="metric"><div class="metric-label" id="time-label">MISSION STATUS</div><div class="metric-data"><strong id="mission-status"></strong></div></div>
+</section>
+<div id="stations" aria-label="Player connection status"></div>
+<div class="dashboard">
+<section class="console" aria-labelledby="station-name"><header class="panel-head"><div><div class="eyebrow" id="player-id"></div><h2 id="station-name"></h2></div><div class="station-count" id="station-count"></div></header><div id="controls"></div></section>
+<aside class="alerts" aria-label="Station alerts"><section class="alert" id="alert" aria-live="polite"></section><section class="feedback" id="feedback" role="status" aria-atomic="true"></section></aside>
+</div>
+</div>
+<footer><span><i></i> CELL EMERGENCY</span><span id="game-room"></span></footer>
+</main>
+<dialog id="guide"><div class="modal-head"><h2>How to play</h2><form method="dialog"><button aria-label="Close help" class="utility">✕</button></form></div><p>Join the same room from five devices. Each player gets one station. Use voice chat or call out in person.</p><ol><li>Check <b>Incoming alerts</b> at your station for a task assigned to another player.</li><li>Call out the player number, <b>EVENT</b>, and <b>DO</b>. Call out any updates while the task is in progress.</li><li>The named player uses the controls at their station. For sliders, set the value and select <b>APPLY</b>.</li><li>Resolve all 25 alerts to stabilize the cell.</li></ol><p><b>Training</b> has no timer. In <b>Emergency</b>, the cell loses one health segment every 45 seconds. Finish while at least one segment remains.</p><form method="dialog"><button class="primary">Back to console</button></form></dialog>
+<script>
+const stations = [
+  {name:'Nucleus & signals', icon:'dna', color:'#c6a9ff'},
+  {name:'Energy & resources', icon:'bolt', color:'#ffd580'},
+  {name:'Membrane & surveillance', icon:'shield', color:'#92f0ca'},
+  {name:'Protein & recycling', icon:'box', color:'#9bbdff'},
+  {name:'Infection response', icon:'virus', color:'#ff9daf'}
+];
+const bacteria = ['B-07','B-12','B-19','B-24','B-31'];
+const packages = ['1','1+1','1+1+1'];
+const operationTime = 2600;
+const totalTasks = 25;
+const emergencyTime = 225;
+const roomIds = ['1','2','3','4','5','6','7','8'];
+
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+  cell:'M2 12C2 4 22 4 22 12S2 20 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM6 10h.01M18 14h.01',
+  dna:'M5 22C5 12 19 12 19 2M19 22C19 12 5 12 5 2M6 4h12M9 8h6M9 16h6M6 20h12',
+  mrna:'M3 19C5 7 17 17 21 5M6 14l3 5M11 12l2 5M16 11l2 4',
+  alarm:'M5 19h14v3H5zM7 19v-6a5 5 0 0 1 10 0v6M12 2v3M3 7l2 2M21 7l-2 2',
+  signal:'M12 14l-3 7h6zM9.5 11a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0ZM7 6a7 7 0 0 0 0 10M17 6a7 7 0 0 1 0 10M3.5 3a11 11 0 0 0 0 16M20.5 3a11 11 0 0 1 0 16',
+  bolt:'M13 2 4 14h7l-1 8 10-13h-7z',
+  leaf:'M4 20c1-8 9-9 13-14M5 16C2 8 10 4 21 3c0 11-7 17-15 14',
+  drop:'M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13Z',
+  box:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+  ship:'M2 6h13v11H2zM15 10h4l3 4v3h-7M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  shield:'M12 2c3 2 7 3 9 3 0 9-3 14-9 17-6-3-9-8-9-17 2 0 6-1 9-3ZM12 6v11',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+  patch:'M7 20a4 4 0 0 1-6-6L14 1a4 4 0 0 1 6 6ZM7 8l6 6M5 14h.01M8 16h.01M14 5h.01M17 7h.01',
+  gate:'M8 5h3v14H8zM13 5h3v14h-3zM1 12h5m-2-2 2 2-2 2M23 12h-5m2-2-2 2 2 2',
+  scan:'M4 10a6 6 0 1 0 12 0 6 6 0 0 0-12 0Zm10.5 4.5L21 21',
+  virus:'M6 12a6 6 0 1 0 12 0 6 6 0 0 0-12 0ZM12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3m0-14-3 3m-8 8-3 3m5-9h.01m4 3h.01m-4 1h.01',
+  protein:'M4 15a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM10 8a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM16 5a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM14 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 15l6-7 6-3m-6 3 4 9',
+  recycle:'M7 7l3-4a2 2 0 0 1 3 0l4 6m0-4v4h-4m6 3 3 5a2 2 0 0 1-2 3h-6m3-3-3 3 3 3M10 20H4a2 2 0 0 1-2-3l4-6m-4 1 4-1 1 4',
+  bacteria:'M3 14a5 5 0 0 0 7 7L21 10a5 5 0 0 0-7-7zM5 12l-2-2m6-2L7 6m7-3-2-2m1 18 2 2m3-7 2 2m1-7 2 2M7 16h.01m5-4h.01m5-5h.01',
+  toxin:'M12 3 2 21h20ZM12 9v5m0 3v.1',
+  check:'M5 12l4 4L19 6'
+};
+function icon(name) {
+  return `<canvas class="glyph" data-icon="${name}" width="52" height="52" aria-hidden="true"></canvas>`;
+}
+function paintIcons() {
+  document.querySelectorAll('canvas[data-icon]').forEach(canvas => {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,52,52);
+    ctx.setTransform(2,0,0,2,2,2);
+    ctx.strokeStyle = getComputedStyle(canvas).color;
+    ctx.lineWidth = 1.65;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke(new Path2D(icons[canvas.dataset.icon]));
+    ctx.resetTransform();
+  });
+}
+function control(task, enabled) {
+  const dis = enabled ? '' : ' disabled';
+  const button = (label, verb, value = '', css = 'primary', extra = '') => `<button class="${css}" data-action="${verb}" data-value="${value}" data-focus="${verb}-${value}"${dis}${extra}>${label}</button>`;
+  const pair = (options, verb, selected) => options.map(option => button(option,verb,option,'switch',` aria-pressed="${selected===option}"`)).join('');
+  switch(task.type) {
+    case 'range': {
+      const water = task.water ? `<div class="control water-control" role="group" aria-label="Water direction">${pair(['ADD','REMOVE'],'direction',task.selectedDirection)}</div>` : '';
+      const marks = Array.from({length:task.max},(_,i)=>`<span${task.value===i+1?' class="selected"':''}>${i+1}</span>`).join('');
+      return `${water}<div class="range-box"><input type="range" data-focus="range" aria-label="${task.name} quantity" min="1" max="${task.max}" step="1" value="${task.value}"${dis}><div class="marks" aria-hidden="true">${marks}</div></div>${button('APPLY','apply')}`;
+    }
+    case 'choice': return `<select aria-label="${task.name==='Bring in nutrients'?'Nutrient':'mRNA destination'}" data-focus="choice"${dis}><option value="" disabled${task.value?'':' selected'}>${task.name==='Bring in nutrients'?'NUTRIENTS':'DESTINATION'}</option>${task.options.map(v=>`<option${v===task.value?' selected':''}>${v}</option>`).join('')}</select>`;
+    case 'cycle': return `<div role="group" aria-label="${task.verb}">${pair(['ON','OFF'],'toggle',task.value)}</div>`;
+    case 'release': return `<div role="group" aria-label="Glucose release">${pair(['PLAY','PAUSE'],'transport',task.phase==='start'||task.phase==='done'?'PAUSE':'PLAY')}</div>`;
+    case 'package': return packages.map((label,i)=>button(label,'package',String(i+1),'option',` aria-label="${label} package"`)).join('');
+    case 'capture': return `<div class="stepper">${button('◀','target','-1','switch',' aria-label="Previous bacterium"')}<span class="target" aria-live="polite">${bacteria[task.index]}</span>${button('▶','target','1','switch',' aria-label="Next bacterium"')}</div>${button('CAPTURE','capture')}`;
+    case 'ship': return button('SHIP','ship');
+    default: return button(task.scan ? `${icon('scan')} SCAN` : task.button,'press','',`primary${task.red?' red':''}`);
+  }
+}
+function paintCell() {
+  const ctx=$('cell').getContext('2d');
+  ctx.scale(2,2);
+  const line=(path,color,width=1)=>{
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+    ctx.stroke(new Path2D(path));
+  };
+  const dot=(x,y,r,color)=>{
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=color;
+    ctx.fill();
+  };
+  for(let x=14;x<460;x+=12) for(let y=13;y<170;y+=12) dot(x,y,.75,'#65738455');
+  const cell=new Path2D('M72 83C77 39 150 22 230 20C319 17 386 42 391 82C397 124 330 151 244 153C158 156 66 137 72 83Z');
+  const gradient=ctx.createRadialGradient(221,87,9,221,87,154);
+  gradient.addColorStop(0,'#2c344b');
+  gradient.addColorStop(1,'#172a33');
+  ctx.fillStyle=gradient;
+  ctx.fill(cell);
+  ctx.shadowColor='#56f9ef60';
+  ctx.shadowBlur=14;
+  ctx.strokeStyle='#7ef3ed';
+  ctx.lineWidth=1.6;
+  ctx.stroke(cell);
+  ctx.shadowBlur=0;
+  line('M80 84C86 46 154 30 230 28C307 25 378 48 383 84C388 120 326 143 244 145C169 149 76 129 80 84Z','#70d7cf56');
+  dot(229,85,42,'#625082');
+  dot(229,85,38,'#312846');
+  line('M229 43a42 42 0 1 0 0 84a42 42 0 1 0 0-84Z','#c6a9ff',1.45);
+  ctx.save();
+  ctx.translate(229,85);
+  ctx.rotate(-.53);
+  line('M-25 -9Q-14 -12 0 0T25 9M-25 9Q-14 12 0 0T25 -9M-20 -9v18m6-16v14m7-11v8M7-4v8m7-11v14m6-16v18','#e5d4ff',1.5);
+  ctx.restore();
+  for (const [x,y,angle] of [[132,67,-.38],[321,110,-.28]]) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    const mito=new Path2D('M-22-12h44a12 12 0 0 1 0 24h-44a12 12 0 0 1 0-24Z');
+    ctx.fillStyle='#504336';
+    ctx.fill(mito);
+    line('M-22-12h44a12 12 0 0 1 0 24h-44a12 12 0 0 1 0-24Z','#ffd580',1.4);
+    line('M-26 3q4-14 8 0t8 0t8 0t8 0t8 0t8 0t8 0','#ffd580',1.35);
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(320,56);
+  ctx.rotate(.18);
+  for(let i=0;i<4;i++) line(`M${-25+i*3} ${i*5-5}q${25-i*3} 12 ${50-i*6} 0`,'#9bbdff',2.2);
+  ctx.restore();
+  const particles=[[109,107],[116,113],[123,105],[129,116],[152,99],[158,108],[168,102],[163,115],[178,48],[183,54],[174,58],[273,43],[279,47],[283,39],[280,128],[271,130],[361,76],[355,82],[364,86],[344,130],[348,125],[155,125]];
+  particles.forEach(([x,y],i)=>dot(x,y,i%3===0?2.45:1.55,i%3===0?'#62f2e5':'#829db7'));
+  line('M18 45h63l20 12M356 59l21-22h64M374 122l16 16h52','#6d8398',.8);
+  dot(101,57,1.8,'#ffd580');
+  dot(356,59,1.8,'#9bbdff');
+  dot(374,122,1.8,'#54f4f2');
+  ctx.fillStyle='#b9ccdb';
+  ctx.font='9px monospace';
+  ctx.fillText('MITOCHONDRION',18,39);
+  ctx.fillText('GOLGI',411,31);
+  ctx.fillText('MEMBRANE',398,151);
+}
+
+// The downloadable edition injects its server's HTTPS origin here.
+const backend = "https://cell.arvo-talalaev.workers.dev";
+const storageKey = 'cell-emergency-classroom-v1';
+const sliderValues = new Map();
+const roomStatus = new Map();
+let socket, room, state, resumeToken, reconnectTimer, wanted = false;
+let countdownAt = 0;
+
+function remember(value) {
+  try {
+    if (value) sessionStorage.setItem(storageKey,JSON.stringify(value));
+    else sessionStorage.removeItem(storageKey);
+  } catch { /* The game also works when iframe storage is disabled. */ }
+}
+function readSession() {
+  try { return JSON.parse(sessionStorage.getItem(storageKey)); }
+  catch { return null; }
+}
+function status(message) {
+  $('network-status').textContent=message;
+  $('network-status').hidden=!message;
+  $('connection-warning')?.remove();
+  if (!$('game').hidden && message) {
+    const warning = document.createElement('p');
+    warning.id='connection-warning';
+    warning.className='dispatch-response';
+    warning.setAttribute('role','status');
+    warning.textContent=message;
+    $('game').prepend(warning);
+  }
+}
+function send(data) {
+  if (socket?.readyState===WebSocket.OPEN) socket.send(JSON.stringify(data));
+}
+function attach(id, token = '') {
+  clearTimeout(reconnectTimer);
+  socket?.close();
+  room=id;
+  resumeToken=token;
+  wanted=true;
+  const url = new URL(`/api/room/${id}`,backend||location.origin);
+  url.protocol=url.protocol==='https:'?'wss:':'ws:';
+  const next = new WebSocket(url);
+  socket=next;
+  if (!state?.game) renderLobby();
+  status(token?'Reconnecting to your station…':'Connecting…');
+  next.addEventListener('open',()=>{
+    if (socket===next) send({type:'join',token});
+  });
+  next.addEventListener('message',event=>{
+    if (socket!==next) return;
+    const data=JSON.parse(event.data);
+    if (data.type==='joined') {
+      resumeToken=data.token;
+      remember({room,token:resumeToken});
+      status('');
+    } else if (data.type==='state') {
+      if (state?.round!==data.round) sliderValues.clear();
+      state=data;
+      countdownAt=performance.now()+(data.game?.remaining??0);
+      render();
+    } else if (data.type==='error') {
+      status(data.message);
+    }
+  });
+  next.addEventListener('close',event=>{
+    if (socket!==next) return;
+    if (event.code===1008) {
+      leave(event.reason || 'Could not join this room.');
+    } else if (wanted && resumeToken) {
+      render();
+      status('Connection lost. Reconnecting…');
+      reconnectTimer=setTimeout(()=>attach(room,resumeToken),1500);
+    } else {
+      leave('Could not reach the server. Try again.');
+    }
+  });
+}
+function leave(message = '') {
+  wanted=false;
+  clearTimeout(reconnectTimer);
+  const previous = socket;
+  socket=null;
+  previous?.close();
+  room=state=resumeToken=null;
+  sliderValues.clear();
+  remember(null);
+  render();
+  status(message);
+  refreshRooms();
+}
+function renderRoomList() {
+  for (const button of $('room-list').children) {
+    const info=roomStatus.get(button.dataset.room);
+    button.disabled=Boolean(socket)||info?.available===false;
+    let detail='Join room';
+    if (info) {
+      detail=info.phase==='finished'?'Mission ended':info.available?(info.phase==='playing'?'In progress':`${info.count} of 5 players`):'Full';
+    }
+    button.querySelector('span').textContent=detail;
+  }
+}
+async function refreshRooms() {
+  if (state || document.hidden) return;
+  try {
+    const response=await fetch(new URL('/api/rooms',backend||location.origin),{cache:'no-store'});
+    if (!response.ok) return;
+    const {rooms}=await response.json();
+    for (const info of rooms) roomStatus.set(info.id,info);
+    renderRoomList();
+  } catch { /* Players can still select a room if the list request fails. */ }
+}
+function renderLobby() {
+  const inRoom=Boolean(state);
+  $('join-panel').hidden=inRoom;
+  $('room-panel').hidden=!inRoom;
+  if (!inRoom) return renderRoomList();
+  const {seats,station,mode}=state;
+  const joined=seats.filter(seat=>seat.connected).length;
+  $('room-number').textContent=`Room ${room}`;
+  $('room-identity').textContent=`You are Player ${station+1} · ${stations[station].name}. ${joined} of 5 players connected.`;
+  $('mode-picker').hidden=station!==0;
+  $('room-mode').disabled=socket?.readyState!==WebSocket.OPEN;
+  $('room-mode').value=mode;
+  $('lobby-instructions').textContent=`${mode==='emergency'?'Emergency':'Training'} starts automatically when the room fills.`;
+}
+function renderAlert(game) {
+  const alert=$('alert');
+  let content;
+  if (game.status!=='active') {
+    const won=game.status==='won';
+    content=`<div class="alert-kicker"><span><i></i> ${won?'MISSION COMPLETE':'MISSION ENDED'}</span></div><h2>${won?'Cell stabilized':'Cell health depleted'}</h2><p class="alert-end">${game.score} of 25 tasks completed.</p>`;
+  } else {
+    const {incoming}=game;
+    content=`<div class="alert-kicker"><span><i></i> INCOMING ALERTS</span><span>${incoming.length} ACTIVE</span></div>${incoming.length?incoming.map(({owner,name,event,instruction,detail,response})=>`<article class="dispatch"><div class="alert-kicker">CALL OUT TO PLAYER ${owner+1} · ${stations[owner].name}</div><h2>${name}</h2><div class="alert-line"><span class="tag">EVENT</span><p>${event}</p></div><div class="alert-line"><span class="tag do">DO</span><p>${instruction}</p></div>${detail?`<div class="process">${detail}</div>`:''}${response?`<p class="dispatch-response">${response}</p>`:''}</article>`).join(''):'<p class="alert-end dispatch-empty">Listen for instructions from the other players.</p>'}`;
+  }
+  if (alert.innerHTML!==content) alert.innerHTML=content;
+  const {feedback,relay}=game;
+  const message=`<span class="eyebrow">CONTROL FEEDBACK</span><p class="${feedback?.tone||''}">${feedback?.message||'Listen for a callout before using a control.'}</p>${relay?`<div class="relay-feedback"><span class="eyebrow">LAST CALLOUT RESPONSE</span><p class="correct">${relay}</p></div>`:''}`;
+  if ($('feedback').innerHTML!==message) $('feedback').innerHTML=message;
+}
+function metrics() {
+  const game=state?.game;
+  if (!game) return;
+  const {health,score,status:missionStatus,mode,remaining}=game;
+  const time=remaining===null?null:Math.ceil(Math.max(0,countdownAt-performance.now())/1000);
+  $('time-label').textContent=mode==='emergency'?'EMERGENCY TIMER':'MISSION STATUS';
+  $('mission-status').textContent=missionStatus==='won'?'STABILIZED':missionStatus==='lost'?'TIME EXPIRED':time===null?'TRAINING ACTIVE':`${Math.floor(time/60)}:${String(time%60).padStart(2,'0')} REMAINING`;
+  $('mission-status').classList.toggle('danger',missionStatus==='lost'||(time!==null&&time<=45&&missionStatus==='active'));
+  if ($('health').getAttribute('aria-valuenow')!==String(health)) {
+    $('health').setAttribute('aria-valuenow',health);
+    $('health').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<health?'filled':''}"></i>`).join('');
+  }
+  $('health-value').textContent=`${health} / 5`;
+  $('score').textContent=`${score} / ${totalTasks}`;
+  $('progress').setAttribute('aria-valuenow',score);
+  $('progress').firstElementChild.style.width=`${100*score/totalTasks}%`;
+}
+let controlMarkup;
+function render() {
+  const game=state?.game;
+  $('lobby').hidden=Boolean(game);
+  $('game').hidden=!game;
+  $('leave').hidden=!state;
+  $('game-room').textContent=game?`Room ${room}`:'';
+  if (!game) {
+    $('mode').textContent='MULTIPLAYER';
+    renderLobby();
+    return;
+  }
+  const {station,seats}=state;
+  const local=stations[station];
+  $('mode').textContent=game.mode==='training'?'TRAINING MODE':'EMERGENCY MODE';
+  $('stations').innerHTML=stations.map((entry,i)=>`<div class="tab" style="--tab-color:${entry.color}" aria-current="${station===i}">${icon(entry.icon)}<span><small>PLAYER ${i+1} · ${seats[i].connected?'ONLINE':'OFFLINE'}</small><strong>${entry.name}</strong></span></div>`).join('');
+  document.querySelector('.dashboard').style.setProperty('--accent',local.color);
+  $('player-id').textContent=`PLAYER ${station+1}`;
+  $('station-name').textContent=local.name;
+  $('station-count').textContent=`${game.positions[station]} / 5 RESOLVED`;
+  const markup=game.controls.map(task=>{
+    const enabled=!task.done && game.status==='active' && socket?.readyState===WebSocket.OPEN;
+    const display=task.type==='range' && sliderValues.has(task.id) ? {...task,value:sliderValues.get(task.id)} : task;
+    return `<article class="row ${task.done?'done':enabled?'available':'pending'}"><div class="task-label"><div class="task-icon">${icon(task.done?'check':task.icon)}</div><div><h3>${task.name}</h3><div class="task-meta">${task.done?'COMPLETE':enabled?'AVAILABLE':'UNRESOLVED'}</div></div></div><div class="control" data-index="${task.id}">${control(display,enabled)}</div></article>`;
+  }).join('');
+  if (markup!==controlMarkup) {
+    const focus=document.activeElement?.dataset.focus;
+    const index=document.activeElement?.closest('[data-index]')?.dataset.index;
+    $('controls').innerHTML=markup;
+    controlMarkup=markup;
+    if (focus) $('controls').querySelector(`[data-index="${index}"] [data-focus="${focus}"]:not(:disabled)`)?.focus({preventScroll:true});
+  }
+  renderAlert(game);
+  metrics();
+  paintIcons();
+}
+
+function submit(element,command,value) {
+  if (!state?.game) return;
+  const control=Number(element.closest('[data-index]').dataset.index);
+  send({type:'action',round:state.round,control,command,value});
+}
+$('controls').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  const {action,value}=button.dataset;
+  const amount=action==='apply'?Number(button.closest('.control').querySelector('input').value):value;
+  submit(button,action,['target','package'].includes(action)?Number(amount):amount);
+});
+$('controls').addEventListener('change',event=>{
+  if (event.target.tagName==='SELECT') submit(event.target,'choice',event.target.value);
+});
+$('controls').addEventListener('input',event=>{
+  if (event.target.type!=='range') return;
+  const value=Number(event.target.value);
+  sliderValues.set(Number(event.target.closest('[data-index]').dataset.index),value);
+  event.target.parentElement.querySelectorAll('.marks span').forEach((mark,i)=>mark.classList.toggle('selected',i+1===value));
+});
+$('room-list').innerHTML=roomIds.map(id=>`<button class="switch room-choice" data-room="${id}"><strong>Room ${id}</strong><span>Join room</span></button>`).join('');
+$('room-list').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-room]');
+  if (button && !button.disabled) attach(button.dataset.room);
+});
+$('room-mode').addEventListener('change',()=>send({type:'mode',mode:$('room-mode').value}));
+$('help').addEventListener('click',()=>$('guide').showModal());
+$('leave').addEventListener('click',()=>{
+  send({type:'leave'});
+  roomStatus.delete(room);
+  leave();
+});
+$('brand-icon').innerHTML=icon('cell');
+paintCell();
+paintIcons();
+render();
+setInterval(metrics,250);
+setInterval(refreshRooms,15000);
+document.addEventListener('visibilitychange',refreshRooms);
+const saved=readSession();
+if (saved?.token && roomIds.includes(saved.room)) attach(saved.room,saved.token);
+else refreshRooms();
+
+</script>
+</body>
+</html>
