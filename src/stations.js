@@ -10,3 +10,4 @@ export const packages = ['1','1+1','1+1+1'];
 export const operationTime = 2600;
 export const totalTasks = 25;
 export const emergencyTime = 225;
+export const roomIds = ['1','2','3','4','5','6','7','8'];

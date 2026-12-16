@@ -18,8 +18,8 @@
 </section>
 <section id="lobby" class="lobby" aria-labelledby="lobby-title">
 <h2 id="lobby-title">Multiplayer lobby</h2>
-<div id="join-panel"><p>Each of the five players opens the game on their own device.</p><div class="mission-options"><button class="primary" id="create-room">Create room</button><form id="join-room" class="mission-options"><label class="visually-hidden" for="room-input">Room code</label><input id="room-input" maxlength="10" placeholder="ROOM CODE" autocomplete="off" required><button class="switch">Join room</button></form></div></div>
-<div id="room-panel" hidden><p>Room code <strong id="room-code"></strong> <button class="utility" id="copy-room">Copy code</button></p><p id="room-identity"></p><div class="mission-options"><button class="switch" id="ready" aria-pressed="false">Ready</button><button class="primary" id="start-training">Start training</button><button class="switch" id="start-emergency">Start emergency</button></div><p id="lobby-instructions"></p></div>
+<div id="join-panel"><p>Choose the same room as your group. Each room starts when five players join.</p><div id="room-list" aria-label="Choose a room"></div></div>
+<div id="room-panel" hidden><h3 id="room-number"></h3><p id="room-identity" role="status"></p><div id="mode-picker"><label for="room-mode">Mission mode</label> <select id="room-mode"><option value="training">Training</option><option value="emergency">Emergency</option></select></div><p id="lobby-instructions"></p></div>
 <p id="network-status" role="status" hidden></p>
 </section>
 <div id="game" hidden>

@@ -1,8 +1,8 @@
 // The downloadable edition injects its server's HTTPS origin here.
 const backend = "";
-const storageKey = 'cell-emergency-session-v1';
-const codePattern = /^[A-F0-9]{10}$/;
+const storageKey = 'cell-emergency-classroom-v1';
 const sliderValues = new Map();
+const roomStatus = new Map();
 let socket, room, state, resumeToken, reconnectTimer, wanted = false;
 let countdownAt = 0;
 
@@ -32,20 +32,20 @@ function status(message) {
 function send(data) {
   if (socket?.readyState===WebSocket.OPEN) socket.send(JSON.stringify(data));
 }
-function attach(code, create = false, token = '') {
+function attach(id, token = '') {
   clearTimeout(reconnectTimer);
   socket?.close();
-  room=code;
+  room=id;
   resumeToken=token;
   wanted=true;
-  const url = new URL(`/api/room/${code}`,backend||location.origin);
+  const url = new URL(`/api/room/${id}`,backend||location.origin);
   url.protocol=url.protocol==='https:'?'wss:':'ws:';
   const next = new WebSocket(url);
   socket=next;
-  $('create-room').disabled=true;
+  if (!state?.game) renderLobby();
   status(token?'Reconnecting to your station…':'Connecting…');
   next.addEventListener('open',()=>{
-    if (socket===next) send({type:'join',create,token});
+    if (socket===next) send({type:'join',token});
   });
   next.addEventListener('message',event=>{
     if (socket!==next) return;
@@ -70,7 +70,7 @@ function attach(code, create = false, token = '') {
     } else if (wanted && resumeToken) {
       render();
       status('Connection lost. Reconnecting…');
-      reconnectTimer=setTimeout(()=>attach(room,false,resumeToken),1500);
+      reconnectTimer=setTimeout(()=>attach(room,resumeToken),1500);
     } else {
       leave('Could not reach the server. Try again.');
     }
@@ -87,28 +87,42 @@ function leave(message = '') {
   remember(null);
   render();
   status(message);
+  refreshRooms();
+}
+function renderRoomList() {
+  for (const button of $('room-list').children) {
+    const info=roomStatus.get(button.dataset.room);
+    button.disabled=Boolean(socket)||info?.available===false;
+    let detail='Join room';
+    if (info) {
+      detail=info.phase==='finished'?'Mission ended':info.available?(info.phase==='playing'?'In progress':`${info.count} of 5 players`):'Full';
+    }
+    button.querySelector('span').textContent=detail;
+  }
+}
+async function refreshRooms() {
+  if (state || document.hidden) return;
+  try {
+    const response=await fetch(new URL('/api/rooms',backend||location.origin),{cache:'no-store'});
+    if (!response.ok) return;
+    const {rooms}=await response.json();
+    for (const info of rooms) roomStatus.set(info.id,info);
+    renderRoomList();
+  } catch { /* Players can still select a room if the list request fails. */ }
 }
 function renderLobby() {
   const inRoom=Boolean(state);
   $('join-panel').hidden=inRoom;
   $('room-panel').hidden=!inRoom;
-  $('create-room').disabled=Boolean(socket);
-  if (!inRoom) return;
-  const {seats,station}=state;
-  const local=seats[station];
-  const connected=socket?.readyState===WebSocket.OPEN;
-  const ready=seats.filter(seat=>seat.ready).length;
+  if (!inRoom) return renderRoomList();
+  const {seats,station,mode}=state;
   const joined=seats.filter(seat=>seat.connected).length;
-  $('room-code').textContent=room;
-  $('room-identity').textContent=`You are Player ${station+1} · ${stations[station].name}. ${joined} of 5 connected. ${ready} of 5 ready.`;
-  $('ready').disabled=!connected;
-  $('ready').textContent=local.ready?'Cancel ready':'Ready';
-  $('ready').setAttribute('aria-pressed',String(local.ready));
-  for (const id of ['start-training','start-emergency']) {
-    $(id).hidden=station!==0;
-    $(id).disabled=!connected||ready!==5;
-  }
-  $('lobby-instructions').textContent=station===0?'Share the room code. Start when all five players are ready.':'The room host starts the mission when all five players are ready.';
+  $('room-number').textContent=`Room ${room}`;
+  $('room-identity').textContent=`You are Player ${station+1} · ${stations[station].name}. ${joined} of 5 players connected.`;
+  $('mode-picker').hidden=station!==0;
+  $('room-mode').disabled=socket?.readyState!==WebSocket.OPEN;
+  $('room-mode').value=mode;
+  $('lobby-instructions').textContent=`${mode==='emergency'?'Emergency':'Training'} starts automatically when the room fills.`;
 }
 function renderAlert(game) {
   const alert=$('alert');
@@ -148,7 +162,7 @@ function render() {
   $('lobby').hidden=Boolean(game);
   $('game').hidden=!game;
   $('leave').hidden=!state;
-  $('game-room').innerHTML=game?`Room ${room}${game.status!=='active'&&state.station===0?' <button class="utility" data-lobby>Return to lobby</button>':''}`:'';
+  $('game-room').textContent=game?`Room ${room}`:'';
   if (!game) {
     $('mode').textContent='MULTIPLAYER';
     renderLobby();
@@ -200,30 +214,25 @@ $('controls').addEventListener('input',event=>{
   sliderValues.set(Number(event.target.closest('[data-index]').dataset.index),value);
   event.target.parentElement.querySelectorAll('.marks span').forEach((mark,i)=>mark.classList.toggle('selected',i+1===value));
 });
-$('create-room').addEventListener('click',()=>{
-  const code=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
-  attach(code,true);
+$('room-list').innerHTML=roomIds.map(id=>`<button class="switch room-choice" data-room="${id}"><strong>Room ${id}</strong><span>Join room</span></button>`).join('');
+$('room-list').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-room]');
+  if (button && !button.disabled) attach(button.dataset.room);
 });
-$('join-room').addEventListener('submit',event=>{
-  event.preventDefault();
-  const code=$('room-input').value.trim().toUpperCase();
-  if (!codePattern.test(code)) return status('Enter the 10-character room code.');
-  attach(code);
-});
-$('copy-room').addEventListener('click',async()=>{
-  try { await navigator.clipboard.writeText(room); status('Room code copied.'); }
-  catch { status(`Share room code ${room}.`); }
-});
-$('ready').addEventListener('click',()=>send({type:'ready',ready:!state.seats[state.station].ready}));
-$('start-training').addEventListener('click',()=>send({type:'start',mode:'training'}));
-$('start-emergency').addEventListener('click',()=>send({type:'start',mode:'emergency'}));
-$('game-room').addEventListener('click',event=>{if(event.target.closest('[data-lobby]')) send({type:'lobby'});});
+$('room-mode').addEventListener('change',()=>send({type:'mode',mode:$('room-mode').value}));
 $('help').addEventListener('click',()=>$('guide').showModal());
-$('leave').addEventListener('click',()=>leave());
+$('leave').addEventListener('click',()=>{
+  send({type:'leave'});
+  roomStatus.delete(room);
+  leave();
+});
 $('brand-icon').innerHTML=icon('cell');
 paintCell();
 paintIcons();
 render();
 setInterval(metrics,250);
+setInterval(refreshRooms,15000);
+document.addEventListener('visibilitychange',refreshRooms);
 const saved=readSession();
-if (saved?.token && codePattern.test(saved.room)) attach(saved.room,false,saved.token);
+if (saved?.token && roomIds.includes(saved.room)) attach(saved.room,saved.token);
+else refreshRooms();
